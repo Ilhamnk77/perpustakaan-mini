@@ -3,60 +3,98 @@ STATUS_DIPINJAM = "Dipinjam"
 
 
 class DataPerpustakaan:
-    """Mengelola seluruh data buku di perpustakaan."""
-
-    def __init__(self):
-        # key = kode buku, value = object Buku
-        self.daftar_buku = {}
+    def _init_(self):
+        self.data_buku = {}
 
     # CREATE
     def tambah_buku(self, buku):
-        kode = buku.kode.strip().upper()
+        kode = buku.kode_buku.strip().upper()
+
         if kode == "" or buku.judul.strip() == "":
-            return False, "Kode dan judul tidak boleh kosong."
-        if kode in self.daftar_buku:
-            return False, "Kode buku sudah dipakai."
-        buku.kode = kode
-        self.daftar_buku[kode] = buku
-        return True, "Buku berhasil ditambahkan."
+            print("Kode dan judul tidak boleh kosong.")
+        elif kode in self.data_buku:
+            print("Kode buku sudah digunakan.")
+        else:
+            buku.kode_buku = kode
+            self.data_buku[kode] = buku
+            print("Buku berhasil ditambahkan.")
 
     # READ
-    def tampilkan_semua(self):
-        return list(self.daftar_buku.values())
+    def tampilkan_buku(self):
+        if not self.data_buku:
+            print("Belum ada data buku.")
+        else:
+            for buku in self.data_buku.values():
+                buku.tampilkan_info()
 
     # SEARCH
-    def cari_kode(self, kode):
-        return self.daftar_buku.get(kode.strip().upper())
+    def cari_buku(self, keyword):
+        keyword = keyword.strip().lower()
+        ditemukan = False
 
-    def cari_judul(self, kata_kunci):
-        kata_kunci = kata_kunci.strip().lower()
-        hasil = []
-        if kata_kunci == "":
-            return hasil
-        for buku in self.daftar_buku.values():
-            if kata_kunci in buku.judul.lower():
-                hasil.append(buku)
-        return hasil
+        for buku in self.data_buku.values():
+            if (keyword in buku.kode_buku.lower()
+                    or keyword in buku.judul.lower()):
+                buku.tampilkan_info()
+                ditemukan = True
 
-    # UPDATE (data yang dikosongkan tidak diubah)
-    def ubah_buku(self, kode, judul="", penulis="", tahun=""):
-        buku = self.cari_kode(kode)
-        if buku is None:
-            return False, "Buku tidak ditemukan."
-        if judul:
+        if not ditemukan:
+            print("Buku tidak ditemukan.")
+
+    # UPDATE
+    def ubah_buku(self, kode_buku, judul, penulis, tahun):
+        kode_buku = kode_buku.strip().upper()
+
+        if kode_buku in self.data_buku:
+            buku = self.data_buku[kode_buku]
             buku.judul = judul
-        if penulis:
             buku.penulis = penulis
-        if tahun:
-            buku.tahun = tahun
-        return True, "Data buku berhasil diubah."
+            buku.tahun_terbit = tahun
+            print("Data buku berhasil diubah.")
+        else:
+            print("Buku tidak ditemukan.")
 
     # DELETE
-    def hapus_buku(self, kode):
-        buku = self.cari_kode(kode)
-        if buku is None:
-            return False, "Buku tidak ditemukan."
-        if buku.status == STATUS_DIPINJAM:
-            return False, "Buku sedang dipinjam, tidak bisa dihapus."
-        del self.daftar_buku[buku.kode]
-        return True, "Buku berhasil dihapus."
+    def hapus_buku(self, kode_buku):
+        kode_buku = kode_buku.strip().upper()
+
+        if kode_buku in self.data_buku:
+            buku = self.data_buku[kode_buku]
+
+            if buku.status == STATUS_DIPINJAM:
+                print("Buku sedang dipinjam, tidak bisa dihapus.")
+            else:
+                del self.data_buku[kode_buku]
+                print("Buku berhasil dihapus.")
+        else:
+            print("Buku tidak ditemukan.")
+
+    # PEMINJAMAN
+    def pinjam_buku(self, kode_buku):
+        kode_buku = kode_buku.strip().upper()
+
+        if kode_buku in self.data_buku:
+            buku = self.data_buku[kode_buku]
+
+            if buku.status == STATUS_TERSEDIA:
+                buku.status = STATUS_DIPINJAM
+                print("Buku berhasil dipinjam.")
+            else:
+                print("Buku sedang dipinjam.")
+        else:
+            print("Buku tidak ditemukan.")
+
+    # PENGEMBALIAN
+    def kembalikan_buku(self, kode_buku):
+        kode_buku = kode_buku.strip().upper()
+
+        if kode_buku in self.data_buku:
+            buku = self.data_buku[kode_buku]
+
+            if buku.status == STATUS_DIPINJAM:
+                buku.status = STATUS_TERSEDIA
+                print("Buku berhasil dikembalikan.")
+            else:
+                print("Buku belum dipinjam.")
+        else:
+            print("Buku tidak ditemukan.")
