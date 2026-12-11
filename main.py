@@ -1,6 +1,6 @@
 
 from model import Buku
-from manajemen_data import DataPerpustakaan
+from manajemen import DataPerpustakaan
 from menu import Menu
 
 def main():
