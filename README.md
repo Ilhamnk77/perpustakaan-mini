@@ -35,6 +35,7 @@ Data buku terdiri dari:
 
 ## 5. Struktur File
 
+```text
 perpustakaan-mini/
 │
 ├── main.py
@@ -42,6 +43,7 @@ perpustakaan-mini/
 ├── manajemen_data.py
 ├── menu.py
 └── README.md
+```
 
 Penjelasan file:
 - `main.py` : File utama untuk menjalankan aplikasi.
@@ -65,25 +67,32 @@ Penjelasan file:
 
 ### Mengambil Repository
 
+```bash
 git clone https://github.com/Ilhamnk77/perpustakaan-mini.git
+```
 
 ### Masuk ke Folder Proyek
 
+```bash
 cd perpustakaan-mini
+```
 
 ### Menjalankan Aplikasi
 
+```bash
 python main.py
+```
 
 Setelah program dijalankan, menu utama aplikasi akan ditampilkan di terminal.
 
 ## 8. Anggota Kelompok dan Pembagian Tugas
 
-| No. | Nama Anggota            | Tugas                                                                                          |
-|  1  | Ilham Nur Kristyantoko  | Leader, membuat main.py, mengintegrasikan kode, dan melakukan review serta merge Pull Request. |
-|  2  | Savinka Audesta Alfiani | Membuat model.py yang berisi class Buku.                                                       |
-|  3  | Aisyah Mutiara Rosyidah | Membuat manajemen_data.py untuk mengelola data buku.                                           |
-|  4  | Arief Wicaksono         | Membuat menu.py sebagai tampilan menu aplikasi.                                                |
+| No. | Nama Anggota | Tugas |
+|---|---|---|
+| 1 | Ilham Nur Kristyantoko | Leader, membuat main.py, mengintegrasikan kode, dan melakukan review serta merge Pull Request. |
+| 2 | Savinka Audesta Alfiani | Membuat model.py yang berisi class Buku. |
+| 3 | Aisyah Mutiara Rosyidah | Membuat manajemen_data.py untuk mengelola data buku. |
+| 4 | Arief Wicaksono | Membuat menu.py sebagai tampilan menu aplikasi. |
 
 ## 9. Penutup
 Aplikasi Pengelolaan Perpustakaan Mini dibuat sebagai salah satu bentuk penerapan pemrograman berorientasi objek menggunakan Python. Melalui proyek ini, anggota kelompok dapat memahami pengelolaan data sederhana serta belajar bekerja sama menggunakan Git dan GitHub.
