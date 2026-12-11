@@ -3,7 +3,7 @@ STATUS_DIPINJAM = "Dipinjam"
 
 
 class DataPerpustakaan:
-    def _init_(self):
+    def __init__(self):
         self.data_buku = {}
 
     # CREATE
