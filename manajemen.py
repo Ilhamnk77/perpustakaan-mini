@@ -6,7 +6,6 @@ class DataPerpustakaan:
     def __init__(self):
         self.data_buku = {}
 
-    # CREATE
     def tambah_buku(self, buku):
         kode = buku.kode_buku.strip().upper()
 
@@ -18,8 +17,7 @@ class DataPerpustakaan:
             buku.kode_buku = kode
             self.data_buku[kode] = buku
             print("Buku berhasil ditambahkan.")
-
-    # READ
+            
     def tampilkan_buku(self):
         if not self.data_buku:
             print("Belum ada data buku.")
@@ -27,7 +25,6 @@ class DataPerpustakaan:
             for buku in self.data_buku.values():
                 buku.tampilkan_info()
 
-    # SEARCH
     def cari_buku(self, keyword):
         keyword = keyword.strip().lower()
         ditemukan = False
@@ -41,7 +38,6 @@ class DataPerpustakaan:
         if not ditemukan:
             print("Buku tidak ditemukan.")
 
-    # UPDATE
     def ubah_buku(self, kode_buku, judul, penulis, tahun):
         kode_buku = kode_buku.strip().upper()
 
@@ -54,7 +50,6 @@ class DataPerpustakaan:
         else:
             print("Buku tidak ditemukan.")
 
-    # DELETE
     def hapus_buku(self, kode_buku):
         kode_buku = kode_buku.strip().upper()
 
@@ -69,7 +64,6 @@ class DataPerpustakaan:
         else:
             print("Buku tidak ditemukan.")
 
-    # PEMINJAMAN
     def pinjam_buku(self, kode_buku):
         kode_buku = kode_buku.strip().upper()
 
@@ -84,7 +78,6 @@ class DataPerpustakaan:
         else:
             print("Buku tidak ditemukan.")
 
-    # PENGEMBALIAN
     def kembalikan_buku(self, kode_buku):
         kode_buku = kode_buku.strip().upper()
 
